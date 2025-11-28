@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NARUT | Premium Güvenlik Çözümü</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2463;
+            --primary-dark: #071a45;
+            --accent: #00e5ff;
+            --accent-dark: #00b8d4;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --danger: #e53935;
+            --success: #00c853;
+            --warning: #ffab00;
+            --dark: #0d1117;
+            --light: #f8f9fa;
+            --gray: #8b949e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Particle Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo p {
+            font-size: 12px;
+            color: var(--gray);
+            letter-spacing: 3px;
+            margin-top: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h2 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Key Entry Section */
+        .key-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            margin: 50px auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 700px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+        
+        .key-section h2 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .key-section p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .key-input {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .key-input input {
+            flex: 1;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 16px;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .key-input input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
+            outline: none;
+        }
+        
+        .key-input input::placeholder {
+            color: var(--gray);
+        }
+        
+        .key-input button {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .key-input button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 229, 255, 0.5);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            margin: 50px auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+        
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .scanner-header h2 {
+            color: var(--light);
+            font-size: 36px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .scanner-header h2 i {
+            color: var(--accent);
+        }
+        
+        /* Scanner Interface */
+        .scanner-interface {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(13, 17, 23, 0.7);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scanner-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            color: var(--accent);
+            filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .scanner-interface h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .scanner-interface p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+        
+        .scan-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 229, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .scan-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.5);
+        }
+        
+        .scan-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Results Section */
+        .results-section {
+            display: none;
+            margin-top: 40px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .results-header h3 {
+            color: var(--light);
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .virus-count {
+            background: linear-gradient(135deg, var(--success), #00a152);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.3);
+        }
+        
+        .virus-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        
+        .virus-item {
+            background: rgba(0, 200, 83, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 30px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            animation: slideIn 0.5s ease;
+            text-align: center;
+        }
+        
+        .virus-item:hover {
+            background: rgba(0, 200, 83, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .virus-info h4 {
+            margin-bottom: 10px;
+            color: var(--light);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .virus-info p {
+            color: var(--gray);
+            font-size: 18px;
+        }
+        
+        .system-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .stat-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .stat-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .protection-status {
+            background: rgba(0, 200, 83, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .protection-status h4 {
+            margin-bottom: 15px;
+            color: var(--success);
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .protection-status p {
+            color: var(--gray);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(13, 17, 23, 0.9);
+            padding: 50px 0 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            color: var(--gray);
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .key-input {
+                flex-direction: column;
+            }
+            
+            .scanner-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .system-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="logo-text">
+                        <h1>NARUT</h1>
+                        <p>PREMIUM SECURITY</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Ana Sayfa</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> Premium</a></li>
+                        <li><a href="#"><i class="fas fa-shield-virus"></i> Güvenlik</a></li>
+                        <li><a href="#"><i class="fas fa-headset"></i> Destek</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Dünyanın En Gelişmiş Güvenlik Çözümü</h2>
+            <p>NARUT Premium Security ile sisteminizi en gelişmiş tehditlere karşı koruyun. Yapay zeka destekli koruma, gerçek zamanlı tarama ve profesyonel güvenlik.</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <section class="key-section">
+            <h2><i class="fas fa-key"></i> Premium Erişim</h2>
+            <p>NARUT Premium Güvenlik Sistemine erişmek için lütfen lisans anahtarınızı girin:</p>
+            <div class="key-input">
+                <input type="password" id="keyInput" placeholder="Lisans anahtarınızı girin">
+                <button id="keySubmit">
+                    <i class="fas fa-lock-open"></i> Sisteme Giriş Yap
+                </button>
+            </div>
+            <p id="keyError" style="color: var(--danger); display: none; margin-top: 15px;">
+                <i class="fas fa-exclamation-triangle"></i> Hatalı anahtar! Lütfen doğru lisans anahtarını girin.
+            </p>
+        </section>
+        
+        <section class="main-content" id="mainContent">
+            <div class="scanner-header">
+                <h2><i class="fas fa-shield-alt"></i> NARUT Premium Tarayıcı</h2>
+                <div class="premium-badge">
+                    <span style="background: linear-gradient(135deg, var(--gold), #ff6b00); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 14px;">
+                        <i class="fas fa-crown"></i> AKTİF KORUMA
+                    </span>
+                </div>
+            </div>
+            
+            <div class="scanner-interface">
+                <div class="scanner-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Sistem Taraması Başlat</h3>
+                <p>NARUT Premium Security, sisteminizdeki tüm tehditleri tespit etmek için gelişmiş yapay zeka algoritmaları kullanır. Tarama başladığında lütfen bekleyin.</p>
+                <button class="scan-btn" id="scanBtn">
+                    <i class="fas fa-search"></i> Sistemi Tara
+                </button>
+            </div>
+            
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h3><i class="fas fa-task-list"></i> Tarama Sonuçları</h3>
+                    <div class="virus-count" id="virusCount">
+                        <i class="fas fa-check-circle"></i> TEMİZ
+                    </div>
+                </div>
+                
+                <ul class="virus-list" id="virusList">
+                    <li class="virus-item">
+                        <div class="virus-info">
+                            <h4><i class="fas fa-check-circle"></i> Tehdit Bulunamadı</h4>
+                            <p>Sisteminiz tamamen temiz. Herhangi bir virüs, malware veya tehdit tespit edilmedi.</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="system-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-shield"></i>
+                        </div>
+                        <h4>Taranan Dosyalar</h4>
+                        <p>18,452 dosya başarıyla taranıp kontrol edildi</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Tarama Süresi</h4>
+                        <p>42 saniyede tam tarama tamamlandı</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4>Sistem Performansı</h4>
+                        <p>Tarama sırasında %98 performans korundu</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h4>Son Güncelleme</h4>
+                        <p>Virüs veritabanı 5 dakika önce güncellendi</p>
+                    </div>
+                </div>
+                
+                <div class="protection-status">
+                    <h4><i class="fas fa-shield-check"></i> Tam Koruma Aktif</h4>
+                    <p>NARUT Premium Security, sisteminizi 7/24 gerçek zamanlı olarak koruyor. Tüm güvenlik katmanları aktif ve en son tehditlere karşı güncel durumda.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">NARUT</div>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Gizlilik</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Koşullar</a></li>
+                    <li><a href="#"><i class="fas fa-headset"></i> Destek</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
+                </ul>
+                <p class="copyright">© 2023 NARUT Premium Security Systems. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Particle.js background
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00e5ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00e5ff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        // Anahtar doğrulama
+        document.getElementById('keySubmit').addEventListener('click', function() {
+            const keyInput = document.getElementById('keyInput').value;
+            const keyError = document.getElementById('keyError');
+            
+            if (keyInput === 'Amik123456') {
+                document.getElementById('mainContent').style.display = 'block';
+                document.querySelector('.key-section').style.display = 'none';
+                document.querySelector('.hero').style.display = 'none';
+                
+                // Başarılı giriş animasyonu
+                const mainContent = document.getElementById('mainContent');
+                mainContent.style.opacity = '0';
+                mainContent.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    mainContent.style.transition = 'all 0.5s ease';
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'translateY(0)';
+                }, 100);
+            } else {
+                keyError.style.display = 'block';
+                document.getElementById('keyInput').style.borderColor = 'var(--danger)';
+                
+                // Hata animasyonu
+                keyError.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    keyError.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        // Tarama işlemi
+        document.getElementById('scanBtn').addEventListener('click', function() {
+            const scanBtn = document.getElementById('scanBtn');
+            const scannerIcon = document.querySelector('.scanner-icon i');
+            
+            scanBtn.disabled = true;
+            scanBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Taranıyor...';
+            scannerIcon.classList.remove('fa-shield-alt');
+            scannerIcon.classList.add('fa-spinner', 'fa-spin');
+            
+            // İlerleme çubuğu simülasyonu
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 2;
+                if (progress <= 100) {
+                    scanBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Taranıyor... ${progress}%`;
+                }
+                
+                if (progress === 100) {
+                    clearInterval(progressInterval);
+                    
+                    setTimeout(function() {
+                        scannerIcon.classList.remove('fa-spinner', 'fa-spin');
+                        scannerIcon.classList.add('fa-shield-alt');
+                        scanBtn.disabled = false;
+                        scanBtn.innerHTML = '<i class="fas fa-search"></i> Sistemi Tara';
+                        
+                        // Sonuçları göster
+                        document.getElementById('resultsSection').style.display = 'block';
+                        document.getElementById('resultsSection').classList.add('fade-in');
+                        
+                        // Başarı efekti
+                        const virusItem = document.querySelector('.virus-item');
+                        virusItem.style.animation = 'pulse 1s';
+                        setTimeout(() => {
+                            virusItem.style.animation = '';
+                        }, 1000);
+                        
+                        // Sayfayı sonuçlara kaydır
+                        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+                    }, 1000);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
